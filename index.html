@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090f20">
+  <meta name="description" content="Isotope Pantograph — explore four hand-crafted 2D research zones in a neon science-fiction platform adventure.">
+  <title>Isotope Pantograph — 2D Platform Adventure</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230b1428'/%3E%3Crect x='3' y='3' width='58' height='58' rx='13' fill='none' stroke='%2366eadb' stroke-width='3'/%3E%3Cpath d='M32 14v36M22 14h20M22 50h20' stroke='%2366eadb' stroke-width='5' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='32' r='6' fill='%23a894ff'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <a class="brand" href="#" id="home-link" aria-label="Isotope Pantograph home">
+        <span class="brand-mark" aria-hidden="true">I</span>
+        <span>ISOTOPE <b>PANTOGRAPH</b></span>
+      </a>
+      <div class="top-actions">
+        <span class="top-note">2D SCI-FI PLATFORM ADVENTURE</span>
+        <button class="icon-button" id="header-music" type="button" aria-label="Toggle ambient music" title="Toggle ambient music">∿</button>
+        <button class="icon-button" id="header-sound" type="button" aria-label="Toggle sound effects" title="Toggle sound effects (M)">♫</button>
+        <button class="icon-button" id="fullscreen-button" type="button" aria-label="Toggle fullscreen" title="Fullscreen (F)">⛶</button>
+      </div>
+    </header>
+
+    <section class="intro">
+      <p class="eyebrow">RESEARCH DIVISION // FIELD STUDY 001</p>
+      <h1>Restore the <span>isotope core.</span></h1>
+      <p class="subtitle">Explore four dangerous research zones, harness the Pantograph energy dash, recover lost isotope cells, and bring the facility back online.</p>
+    </section>
+
+    <section class="game-shell" id="game-shell" aria-label="Isotope Pantograph game">
+      <div class="hud" id="hud">
+        <div class="stat"><span class="stat-label">SCORE</span><strong id="score">00000</strong></div>
+        <div class="stat"><span class="stat-label">ISOTOPES</span><strong id="energy">0 / 6</strong></div>
+        <div class="stat"><span class="stat-label">DASH</span><div class="dash-track" aria-label="Dash charge"><span class="dash-fill" id="dash-meter"></span></div></div>
+        <div class="stat"><span class="stat-label">LIVES</span><strong id="lives" aria-label="3 lives">♥ ♥ ♥</strong></div>
+        <div class="stat"><span class="stat-label">TIME</span><strong id="timer">00:00</strong></div>
+        <div class="stat"><span class="stat-label">ZONE</span><strong id="level">01 / 04</strong></div>
+        <div class="stat"><span class="stat-label">BEST</span><strong id="best-score">00000</strong></div>
+      </div>
+
+      <div class="canvas-wrap">
+        <canvas id="game" width="960" height="540" aria-label="Platform game. Move with arrow keys or A and D, jump with Space, dash with Shift."></canvas>
+        <div class="screen-layer" id="screen-layer">
+          <section class="screen-card" id="screen-card" aria-live="polite"></section>
+        </div>
+        <div class="toast" id="toast" role="status" aria-live="polite"></div>
+      </div>
+
+      <div class="touch-controls" aria-label="Touch game controls">
+        <div class="touch-group">
+          <button class="touch-button" data-control="left" type="button" aria-label="Move left">←</button>
+          <button class="touch-button" data-control="right" type="button" aria-label="Move right">→</button>
+        </div>
+        <div class="touch-group">
+          <button class="touch-button dash-button" data-control="dash" type="button" aria-label="Pantograph Dash">DASH</button>
+          <button class="touch-button jump-button" data-control="jump" type="button" aria-label="Jump">JUMP</button>
+        </div>
+      </div>
+
+      <footer class="game-footer">
+        <div class="controls">
+          <kbd>←</kbd><kbd>→</kbd> / <kbd>A</kbd><kbd>D</kbd> move
+          <span class="control-gap"></span><kbd>SPACE</kbd> jump
+          <span class="control-gap"></span><kbd>SHIFT</kbd> dash
+          <span class="control-gap"></span><kbd>R</kbd> retry
+          <span class="control-gap"></span><kbd>ESC</kbd> pause
+        </div>
+        <div class="footer-actions">
+          <button id="pause-button" class="quiet-button" type="button" disabled>Pause</button>
+          <button id="restart-button" class="quiet-button" type="button">Restart zone</button>
+          <button id="menu-button" class="quiet-button" type="button">Main menu</button>
+        </div>
+      </footer>
+    </section>
+
+    <section class="below-game">
+      <div class="feature"><span class="feature-icon" aria-hidden="true">◇</span><div><h3>Explore</h3><p>Four distinct research zones with moving platforms, flux boosters, and relay checkpoints.</p></div></div>
+      <div class="feature"><span class="feature-icon" aria-hidden="true">✦</span><div><h3>Recover</h3><p>Collect isotope cells and golden crystals, earn 3-star zone ratings, and beat your best score.</p></div></div>
+      <div class="feature"><span class="feature-icon" aria-hidden="true">⬡</span><div><h3>Outmaneuver</h3><p>Chain jumps with your Pantograph energy dash to evade patrol and aerial drones.</p></div></div>
+    </section>
+    <footer class="site-footer">ISOTOPE PANTOGRAPH <span>·</span> BUILT WITH HTML, CSS &amp; JAVASCRIPT CANVAS</footer>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>

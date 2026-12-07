@@ -1,0 +1,12 @@
+{
+  "name": "isotope-pantograph",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Isotope Pantograph — a complete, zero-dependency 2D sci-fi platform adventure built with HTML5 Canvas, CSS, and vanilla JavaScript.",
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/dev-server.mjs",
+    "check": "node --check game.js && node scripts/validate.mjs",
+    "test": "node scripts/validate.mjs"
+  }
+}
